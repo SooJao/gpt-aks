@@ -185,4 +185,8 @@ Made by [SooJao](https://github.com/SooJao). The code was written with help from
 
 ## License
 
-No license: all rights reserved. You may read the code here, but ask the owner before you use, change or share it.
+**Free to use.** Anyone may download, run and build GPT AKS for free, at home or at work, and share the link to this page.
+
+Everything else stays with the owner: ask first if you want to publish a changed version, put the code in another project, or sell it.
+
+The app comes as it is, without any warranty. You use it at your own risk.
