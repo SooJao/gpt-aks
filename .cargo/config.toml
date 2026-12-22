@@ -1,0 +1,3 @@
+# The EXE carries the C runtime itself: a fresh Windows may not have VCRUNTIME140.dll.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

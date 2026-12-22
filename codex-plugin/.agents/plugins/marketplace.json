@@ -1,0 +1,20 @@
+{
+  "name": "gpt-aks-local",
+  "interface": {
+    "displayName": "GPT AKS"
+  },
+  "plugins": [
+    {
+      "name": "gpt-aks",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gpt-aks"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

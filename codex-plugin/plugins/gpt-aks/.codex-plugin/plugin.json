@@ -1,0 +1,12 @@
+{
+  "name": "gpt-aks",
+  "version": "2.0.1",
+  "description": "Choose accounts, models and reasoning for local GPT AKS chats on Windows.",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "GPT AKS",
+    "shortDescription": "Choose an account above the composer in a GPT AKS chat.",
+    "longDescription": "Open GPT AKS for the account dropdown. Use !aks in a GPT AKS chat or !aks new to start an empty chat. Review the local prompt hook in Codex first.",
+    "brandColor": "#3959BB"
+  }
+}

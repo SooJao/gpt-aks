@@ -1,0 +1,9 @@
+/target/
+/.phase0/
+*.exe
+*.dpapi
+auth.json
+.env*
+# Personal: path of a local model config, optional model logos
+/basalt.path
+/logos/
