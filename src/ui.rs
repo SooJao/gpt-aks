@@ -4168,7 +4168,10 @@ pub fn run(app: Shared, rx: mpsc::Receiver<Event>) -> Result<()> {
             crate::twins::set_name(t)
         }
         // Shortcuts made by an older GPT AKS (another icon or exe path) are made again.
-        thread::spawn(move || crate::twins::refresh_shortcuts(&twins));
+        thread::spawn(move || {
+            crate::twins::refresh_shortcuts(&twins);
+            let _ = crate::uninstall::register();
+        });
         let relay = app.clone();
         thread::spawn(move || {
             crate::twins::save_memory(|| relay.active.load(Ordering::Relaxed) > 0)

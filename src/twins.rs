@@ -308,7 +308,10 @@ unsafe fn link_id(lnk: &Path, id: &str) -> windows::core::Result<()> {
 pub fn remove(t: &Twin) -> Result<()> {
     stop(&t.id);
     shortcuts(t, false)?;
-    let d = dir(&t.id)?;
+    recycle(&dir(&t.id)?)
+}
+/// Sends a folder to the Recycle Bin.
+pub fn recycle(d: &Path) -> Result<()> {
     if d.exists() {
         use windows_sys::Win32::UI::Shell::*;
         let from: Vec<u16> = d.as_os_str().encode_wide().chain([0, 0]).collect();

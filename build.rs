@@ -7,8 +7,8 @@ fn main() {
     // The name Task Manager and the taskbar show for the exe (without it Windows took one it had
     // cached for this path: a copy's "Aks 1" and ChatGPT's logo).
     let version = r#"1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -19,8 +19,8 @@ BEGIN
       VALUE "FileDescription", L"GPT AKS \x0639\x06a9\x0633"
       VALUE "ProductName", L"GPT AKS \x0639\x06a9\x0633"
       VALUE "OriginalFilename", "GPT AKS.exe"
-      VALUE "FileVersion", "1.0.0.0"
-      VALUE "ProductVersion", "1.0.0.0"
+      VALUE "FileVersion", "1.1.0.0"
+      VALUE "ProductVersion", "1.1.0.0"
     END
   END
   BLOCK "VarFileInfo"

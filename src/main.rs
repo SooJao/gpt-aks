@@ -14,6 +14,7 @@ mod relay;
 mod tray;
 mod twins;
 mod ui;
+mod uninstall;
 mod usage;
 mod vault;
 use anyhow::{Context, Result, anyhow, bail, ensure};
@@ -116,6 +117,19 @@ fn main() {
     if env::args().nth(1).as_deref() == Some("--credential") {
         if desktop::credential().is_err() {
             std::process::exit(1)
+        }
+        return;
+    }
+    if env::args().nth(1).as_deref() == Some("--uninstall") {
+        if let Err(e) = uninstall::run() {
+            unsafe {
+                MessageBoxW(
+                    std::ptr::null_mut(),
+                    wide(&format!("GPT AKS was not uninstalled.\n\n{e:#}")).as_ptr(),
+                    wide(NAME).as_ptr(),
+                    MB_ICONERROR,
+                );
+            }
         }
         return;
     }

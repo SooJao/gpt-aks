@@ -12,7 +12,7 @@ A small native Windows app (Rust, one 2 MB file) that lets you choose which acco
 
 **[Download the app (.exe)](https://github.com/SooJao/gpt-aks/releases/latest)**
 
-**Contents:** [Features](#features) · [How light it is](#how-light-it-is) · [Download](#download-and-run) · [Build it yourself](#build-it-yourself) · [Guide](#guide) · [How it works](#how-it-works) · [Privacy and security](#privacy-and-security) · [Problems](#if-something-goes-wrong) · [Remove](#remove)
+**Contents:** [Features](#features) · [How light it is](#how-light-it-is) · [Download](#download-and-run) · [Build it yourself](#build-it-yourself) · [Guide](#guide) · [How it works](#how-it-works) · [Privacy and security](#privacy-and-security) · [Problems](#if-something-goes-wrong) · [Uninstall](#uninstall)
 
 ## Features
 
@@ -56,7 +56,7 @@ Get it from [Releases](https://github.com/SooJao/gpt-aks/releases/latest):
 | File | What it is |
 |---|---|
 | `GPT.AKS.exe` | The app alone. Nothing to install. |
-| `GPT-AKS-v1.0.0-windows.zip` | The app plus the optional background hook and `Restore Default.cmd`. Best if you want chats to keep working after you close the window. |
+| `GPT-AKS-v1.1.0-windows.zip` | The app plus the optional background hook and `Restore Default.cmd`. Best if you want chats to keep working after you close the window. |
 
 1. Put the file in a folder of your own where it can stay, such as one inside your user folder. For the ZIP, extract all of it.
 2. Close ChatGPT, open the app, then open ChatGPT again (first time only).
@@ -144,7 +144,7 @@ The app sets `openai_base_url` in Codex's `config.toml` to a relay on `127.0.0.1
 - The relay listens on `127.0.0.1` only, needs a random secret, and accepts Codex's own requests only from Codex's own program.
 - Messages, keys and tokens are never logged.
 - Keep the app in a folder only you can change, such as one inside your user folder. On other drives Windows often lets every account on the PC change files.
-- While GPT AKS is closed, another program on the PC could take its port and receive what Codex sends there, Codex's login included. Run `Restore Default.cmd` if you stop using the app.
+- While GPT AKS is closed, another program on the PC could take its port and receive what Codex sends there, Codex's login included. Uninstall it if you stop using the app.
 - A program on the same PC can keep the relay busy with many open connections. It gets no data that way.
 - Moving a chat to another account sends that chat's history, files and tool results to it. API keys are billed by OpenAI.
 - Each "Aks" copy keeps its sign-in in `%USERPROFILE%\.gpt-aks`, as Codex itself does.
@@ -159,12 +159,14 @@ The app sets `openai_base_url` in Codex's `config.toml` to a relay on `127.0.0.1
 | The app was moved to another folder | Run `setup-plugin.ps1` again, trust the hook again and restart ChatGPT. |
 | You want everything as it was | Close ChatGPT and GPT AKS, then run `Restore Default.cmd`. |
 
-## Remove
+## Uninstall
 
-1. Close ChatGPT, then GPT AKS.
-2. Run `Restore Default.cmd` to take the relay out of Codex's settings.
-3. If you installed the plugin, remove it in Codex.
-4. Delete `%APPDATA%\GPT AKS`. Delete `%USERPROFILE%\.gpt-aks` only if you no longer need the copies: their chats are in it.
+1. Quit ChatGPT (and any Aks copy) from its icon next to the clock.
+2. Open Windows **Settings → Apps → Installed apps**, find **GPT AKS**, and choose **Uninstall**.
+
+This puts ChatGPT's own settings back, removes the plugin and the shortcuts, and sends `GPT AKS.exe` to the Recycle Bin. Your ChatGPT chats stay. It asks before it touches your saved accounts and the Aks copies: choose **No** to keep them for later. The folder you put the app in stays; delete it yourself if you no longer need it.
+
+GPT AKS adds itself to that list when you open it. Do not just delete the EXE: ChatGPT would still look for it, and its messages would fail.
 
 ## Tests
 
